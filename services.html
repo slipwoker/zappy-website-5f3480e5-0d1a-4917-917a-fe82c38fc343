@@ -1,0 +1,636 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>שירותים - יד פרידה</title>
+  <meta name="description" content="Services - יד פרידה provides professional שירותים קהילתיים / תמיכה ליולדות services. Specializing in ניהול ארוחות ליולדת אונליין.">
+  <meta name="keywords" content="ניהול ארוחות ליולדת אונליין, איך לארגן סיבוב ארוחות ליולדת, לוח שנה להרשמה לארוחות יולדת, יד פרידה">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="שירותים - יד פרידה">
+  <meta property="og:description" content="Services - יד פרידה provides professional שירותים קהילתיים / תמיכה ליולדות services. Specializing in ניהול ארוחות ליולדת אונליין.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="שירותים - יד פרידה">
+  <meta name="twitter:description" content="Services - יד פרידה provides professional שירותים קהילתיים / תמיכה ליולדות services. Specializing in ניהול ארוחות ליולדת אונליין.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '5f3480e5-0d1a-4917-917a-fe82c38fc343',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/logo.webp" alt="יד פרידה" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu"><li><a href="/about">אודות</a></li><li><a href="/services">שירותים</a></li></ul>
+    
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+  
+  <main>
+    <section class="services-intro-section" data-layout-spec="Services-intro">
+  <div class="services-intro-container">
+    <div class="services-intro-content">
+      <h1 class="services-intro-title">השירותים שלנו – תמיכה אמיתית בזמן הנכון</h1>
+      <p class="services-intro-description">אנחנו כאן כדי להקל על התקופה הראשונה עם התינוק. מארגנים עבורכן ארוחות ביתיות חמות, מתאמים מתנדבות מסורות, ודואגים שהכל יהיה מסודר ונעים – בלי לחץ ובלי טרחה.</p>
+    </div>
+
+    <div class="services-intro-image-wrapper">
+      <img data-placeholder="services-intro-main-image" data-context="Warm and authentic home moment: a new mother sitting comfortably on a soft couch, holding her newborn baby, with a covered meal tray on a nearby table. Soft natural light from a window, cozy blanket, peaceful and supportive atmosphere. Neutral warm tones, Israeli home interior, feeling of care and community support." width="1000" height="600" src="/assets/site-services-intro-main-image.webp" alt="אם עם תינוק בבית, ארוחה חמה על השולחן – רגע של תמיכה קהילתית">
+    </div>
+
+    <div class="services-intro-cards">
+      <div class="services-intro-card">
+        <div class="services-intro-card-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4L20 12H28L22 18L24 26L16 22L8 26L10 18L4 12H12L16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+          </svg>
+        </div>
+        <h3 class="services-intro-card-title">כבוד ודיסקרטיות</h3>
+        <p class="services-intro-card-text">אנחנו מתייחסים לכל משפחה בכבוד מלא, שומרים על פרטיות ומתאימים את השירות לצרכים האישיים שלכן.</p>
+      </div>
+
+      <div class="services-intro-card">
+        <div class="services-intro-card-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M16 10V16L20 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <h3 class="services-intro-card-title">תיאום מסודר ונוח</h3>
+        <p class="services-intro-card-text">מערכת פשוטה ונוחה לניהול ארוחות ליולדת – המנהלות מארגנות, המתנדבות נרשמות, והכל עובד בצורה חלקה.</p>
+      </div>
+
+      <div class="services-intro-card">
+        <div class="services-intro-card-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 16L12 22L26 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <h3 class="services-intro-card-title">גמישות מלאה</h3>
+        <p class="services-intro-card-text">אפשר לשנות, לעדכן ולהתאים את הארוחות בכל שלב – אנחנו כאן כדי להקל, לא להסביך.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-intro-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,30 Q100,25 200,32 T400,28 Q500,35 600,30 T800,32 Q900,28 1000,35 T1200,30 L1200,60 Z" fill="var(--bg-light)" stroke="rgba(74,58,47,0.12)" stroke-width="1.5" stroke-dasharray="8 6"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="services-offerings-section" data-layout-spec="Services-offerings">
+  <div class="services-offerings-container">
+    <div class="services-offerings-content">
+      <h2>במה אנחנו יכולות לעזור</h2>
+      <p>יד פרידה מציעה מגוון שירותי תמיכה מעשית ורגשית ליולדות בתקופה הראשונה אחרי הלידה. אנחנו כאן כדי להקל, לתמוך ולאפשר ליולדת להתמקד בהחלמה ובקשר עם התינוק. כל שירות ניתן בחום, בכבוד ובהתאמה אישית לצרכים של כל משפחה.</p>
+    </div>
+    <div class="services-offerings-cards">
+      <div class="offering-card">
+        <h3>ארוחות מוכנות ומסודרות</h3>
+        <p>מתנדבות מכינות ארוחות טעימות ומזינות ומביאות אותן עד הבית. ניתן לתאם תפריטים, העדפות ואלרגיות מראש.</p>
+      </div>
+      <div class="offering-card">
+        <h3>ביקורי בית וליווי קל</h3>
+        <p>מתנדבת מגיעה לשיחה קצרה, לספר קפה או סתם להיות שם. לפעמים הנוכחות עצמה מרגיעה ומחזקת.</p>
+      </div>
+      <div class="offering-card">
+        <h3>עזרה קלה בבית</h3>
+        <p>סידור כלים, כביסה קלה או עזרה בארגון הבית. לא עובדת בית מקצועית, אלא יד נעימה ומסייעת בתקופה הראשונה.</p>
+      </div>
+      <div class="offering-card">
+        <h3>הפניה למשאבים והדרכה</h3>
+        <p>אם יש צורך בייעוץ הנקה, תמיכה נפשית או עזרה רפואית – נפנה למקומות הנכונים ונלווה בתהליך.</p>
+      </div>
+      <div class="offering-card">
+        <h3>הקשבה ותמיכה רגשית</h3>
+        <p>לפעמים מספיק רק מישהי שמקשיבה, מבינה ולא שופטת. אנחנו כאן גם בשביל זה – בלי לחץ, בלי ייעוץ לא רצוי.</p>
+      </div>
+    </div>
+  </div>
+  <div class="services-offerings-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,45 Q100,38 200,42 T400,35 Q500,40 600,38 T800,42 Q900,35 1000,40 T1200,38 L1200,80 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="services-eligibility-section" data-layout-spec="Services-eligibility">
+  <div class="services-eligibility-container">
+    <div class="services-eligibility-header">
+      <h2>מתי כדאי לפנות אלינו?</h2>
+      <p class="services-eligibility-intro">אם את לא בטוחה האם השירות מתאים לך – פני אלינו בכל מקרה! אנחנו כאן כדי לעזור ולהבהיר, ותמיד נשמח לייעץ ולהפנות למקום הנכון.</p>
+    </div>
+
+    <div class="services-eligibility-cards">
+      <div class="services-eligibility-card services-eligibility-card-fit">
+        <div class="services-eligibility-card-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <h3>מתאים לך במיוחד אם:</h3>
+        <div class="services-eligibility-list">
+          <p>את יולדת בקרוב או לאחרונה וצריכה עזרה בהכנת ארוחות</p>
+          <p>יש לך קהילה של חברות או משפחה שרוצות לעזור באופן מסודר</p>
+          <p>את מחפשת דרך פשוטה לתאם מי מביא מה ומתי</p>
+          <p>את רוצה להקל על עצמך ועל המתנדבות בתיאום חכם ונוח</p>
+        </div>
+      </div>
+
+      <div class="services-eligibility-card services-eligibility-card-notfit">
+        <div class="services-eligibility-card-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M12 12L20 20M20 12L12 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <h3>לא בדיוק מה שאת מחפשת אם:</h3>
+        <div class="services-eligibility-list">
+          <p>את במצב רפואי דחוף – פני לרופא או לשירותי חירום</p>
+          <p>את זקוקה לייעוץ רפואי או פסיכולוגי מקצועי</p>
+          <p>את מחפשת שירות משלוחי אוכל מסחרי או קייטרינג</p>
+          <p>את צריכה תמיכה כספית או סיוע משפטי – נשמח להפנות למקומות המתאימים</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-eligibility-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,0 C0,0 150,30 300,30 C450,30 600,0 750,0 C900,0 1050,30 1200,30 L1200,60 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="services-success-stories-section" data-layout-spec="Services-success-stories">
+  <div class="services-success-stories-container">
+    <div class="services-success-stories-header">
+      <h2>תוצאות אמיתיות, משותפות בשקט</h2>
+      <p class="services-success-stories-intro">אנחנו שומרים על פרטיות מלאה של כל משפחה. הסיפורים כאן משותפים באישור, עם פרטים מינימליים, כדי להראות את ההשפעה האמיתית של התמיכה הקהילתית שלנו.</p>
+    </div>
+    <div class="services-success-stories-grid">
+      <article class="services-success-story-card">
+        <h3>השבוע הראשון המכריע</h3>
+        <p class="story-content">"הגעתי הביתה עם תינוקת ראשונה, בלי משפחה קרובה בעיר. לא ידעתי איך אני אספיק להכין אוכל, לישון, ולטפל בתינוקת. יד פרידה סידרה לי ארוחות חמות כל יום למשך שבועיים. המתנדבות הגיעו בזמן, עם חיוך, ועם אוכל ביתי שהזכיר לי בית."</p>
+        <p class="story-outcome">התוצאה: אמא שיכלה להתמקד בהחלמה ובקשר עם התינוקת, בלי לדאוג על הבסיס.</p>
+      </article>
+      <article class="services-success-story-card">
+        <h3>חזרה הביתה אחרי לידה</h3>
+        <p class="story-content">"אחרי לידה מורכבת ושהייה בבית חולים, חזרתי הביתה עם תאומים. בעלי חזר לעבודה אחרי שבוע, והייתי לבד עם שני תינוקות. יד פרידה ארגנה לי ארוחות למשך חודש שלם. כל ארוחה הייתה ברכה - לא רק האוכל, אלא גם הידיעה שיש קהילה שדואגת."</p>
+        <p class="story-outcome">התוצאה: משפחה שעברה תקופה קשה עם תחושת ביטחון ותמיכה קהילתית.</p>
+      </article>
+      <article class="services-success-story-card">
+        <h3>הקלה בתיאום המתנדבות</h3>
+        <p class="story-content">"כמנהלת קבוצת חסד בשכונה, תמיד התקשיתי לתאם בין יולדות למתנדבות. טלפונים, הודעות, בלבול. יד פרידה שינתה את כל התהליך. עכשיו הכל דיגיטלי, מסודר, ושקוף. המתנדבות רואות את הצורך ונרשמות בעצמן. זה חסך לי שעות כל שבוע."</p>
+        <p class="story-outcome">התוצאה: מנהלת שיכולה להתמקד בעזרה אמיתית, לא בניהול לוגיסטי.</p>
+      </article>
+    </div>
+  </div>
+  <div class="services-success-stories-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="services-success-divider-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#E8DFD3;stop-opacity:1"></stop>
+          <stop offset="100%" style="stop-color:#F7F1E7;stop-opacity:1"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,80 L0,45 Q100,38 200,42 T400,38 Q500,42 600,38 T800,42 Q900,38 1000,42 T1200,38 L1200,80 Z" fill="url(#services-success-divider-gradient)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="services-cta-split-section" data-layout-spec="Services-cta-split">
+  <div class="services-cta-split-container">
+    <div class="services-cta-split-content">
+      <h2 class="services-cta-split-title">בואו נמצא את התמיכה המתאימה לכם</h2>
+      <p class="services-cta-split-text">לאחר יצירת הקשר, נחזור אליכם תוך 24 שעות כדי להבין את הצרכים שלכם ולתאם את מערך התמיכה המושלם. אנחנו כאן כדי להקל עליכם בתקופה המיוחדת הזו ולדאוג שתקבלו את כל העזרה שאתם צריכים.</p>
+      <div class="services-cta-split-buttons">
+        <a href="/contact" class="services-cta-split-btn services-cta-split-btn-primary">צרו קשר</a>
+        <a href="/about" class="services-cta-split-btn services-cta-split-btn-secondary">קראו עלינו</a>
+      </div>
+    </div>
+    <div class="services-cta-split-illustration">
+      <div class="services-cta-split-card">
+        <svg data-element-type="icon" data-icon-type="svg" class="services-cta-split-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100,40 Q80,50 70,70 Q60,90 65,110 Q70,130 85,140 Q100,150 115,140 Q130,130 135,110 Q140,90 130,70 Q120,50 100,40 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M85,140 Q90,155 100,160 Q110,155 115,140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          <ellipse cx="100" cy="95" rx="25" ry="30" fill="none" stroke="currentColor" stroke-width="2.5"></ellipse>
+          <path d="M75,95 Q75,110 85,120 Q95,130 100,132 Q105,130 115,120 Q125,110 125,95" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="88" cy="90" r="3" fill="currentColor"></circle>
+          <circle cx="112" cy="90" r="3" fill="currentColor"></circle>
+          <path d="M90,100 Q95,105 100,105 Q105,105 110,100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="services-cta-split-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,100 L0,50 Q200,30 400,50 T800,50 Q1000,30 1200,50 L1200,100 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-column footer-about">
+        <img src="/assets/logo.webp" alt="יד פרידה" class="logo" />
+        <p class="footer-description">ארגון קהילתי המעניק תמיכה ליולדות ולמשפחות חדשות. אנו כאן כדי לעזור בתקופה המיוחדת והמרגשת הזו.</p>
+      </div>
+      
+      <div class="footer-column footer-links">
+        <h3 class="footer-title">קישורים מהירים</h3>
+        <ul class="footer-nav">
+          <li><a href="/about">אודות</a></li>
+          <li><a href="/services">שירותים</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-contact">
+        <h3 class="footer-title">יצירת קשר</h3>
+        <ul class="contact-list">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:[business_email]">[business_email]</a>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <a href="tel:[business_phone]">[business_phone]</a>
+          </li>
+          <li><a href="/"><i class="fas fa-map-marker-alt"></i>
+            <span>[business_address]</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-social">
+        <h3 class="footer-title">עקבו אחרינו</h3>
+        <div class="social-links">
+          <a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="separator">|</span>
+        <a href="/terms">תנאים והגבלות</a>
+        <span class="separator">|</span>
+        <a href="/accessibility">נגישות</a>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 יד פרידה. כל הזכויות שמורות.</p>
+      </div>
+      <div class="footer-attribution">
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>
